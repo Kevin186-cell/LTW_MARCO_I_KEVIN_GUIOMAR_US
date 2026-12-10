@@ -56,4 +56,7 @@ O menu principal está presente no topo de todas as páginas com a seguinte estr
 * **Para que a usei:** Organização da estrutura do documento de planeamento (`README.md`), revisão dos requisitos funcionais/não funcionais e apoio na estruturação semântica do código HTML5.
 * **O que aceitei, alterei ou rejeitei:** Aceitei a estrutura sugerida para o plano e adaptei os textos, horários e serviços à realidade específica do ginásio BODYGYM em Vila Cácia.
 * **Consigo explicar todo o código que entreguei:** sim
-## Usei a IA para me auxiliar Flexbox, Grid e responsividade
+## Usei a IA para me auxiliar Flexbox, Grid , responsividade e JavaScript
+* Auxílio na estruturação da lógica JavaScript (`js/script.js`), onde criei funções de cálculo, manipulação de arrays/objetos e interação com o DOM para o simulador de orçamento da Ficha 5.
+* Aceitei as estruturas base sugeridas para o HTML, CSS e JavaScript, mas adaptei todos os textos, horários, serviços, códigos (`C`, `P`, `D`) e preços à realidade específica do ginásio **BODYGYM** em Vila Cácia.
+**Consigo explicar todo o código que entreguei:** Sim, compreendo e consigo explicar todo o código HTML, CSS e JavaScript entregue, bem como realizar alterações em aula se solicitado, caso nao esteja no trabalho

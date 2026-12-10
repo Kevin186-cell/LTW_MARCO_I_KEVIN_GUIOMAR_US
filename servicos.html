@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+  <script src="js/script.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BODYGYM - Serviços e Horários</title>
@@ -104,6 +105,38 @@
                 </tr>
               </tbody>
             </table>
+            <section class="simulador-orcamento">
+    <h2>Simulador de Orçamento BODYGYM</h2>
+    <p>Escolha os serviços/sessões e a quantidade para simular o valor a pagar (10% de desconto a partir de 1.000 CVE).</p>
+
+    <form id="form-orcamento">
+        <div>
+            <label for="select-item">Serviço:</label>
+            <select id="select-item" name="item" required>
+                <option value="C">C - Treino Diário (250 CVE)</option>
+                <option value="P">P - Aula Avulsa (150 CVE)</option>
+                <option value="D">D - Avaliação Física (600 CVE)</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="input-quantidade">Quantidade:</label>
+            <input type="number" id="input-quantidade" name="quantidade" min="1" value="1" required>
+        </div>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h3>Itens Selecionados</h3>
+    <ul id="lista-carrinho"></ul>
+
+    <div class="resumo-totais">
+        <p>Total Bruto: <strong id="total-bruto">0 CVE</strong></p>
+        <p>Desconto (10%): <strong id="total-desconto">0 CVE</strong></p>
+        <p>Valor a Pagar: <strong id="valor-pagar">0 CVE</strong></p>
+    </div>
+</section>
+
           </div>
         </section>
       </div>
