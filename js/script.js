@@ -87,7 +87,6 @@ while (qWhile <= 5) {
 // 2 – FUNÇÕES, ARRAYS E OBJETOS
 // =========================================================================
 
-
 function subtotal(preco, quantidade) {
     const resultado = preco * quantidade; // 'resultado' é uma VARIÁVEL LOCAL
     return resultado;
@@ -162,81 +161,225 @@ carrinho = [];
 
 
 // =========================================================================
-// 3 – DOM E EVENTOS (SIMULADOR INTERATIVO NA PÁGINA)
+// FUNÇÕES AUXILIARES DE VALIDAÇÃO (MARCO 2)
+// =========================================================================
+
+function mostrarErro(campo, elementoErro, mensagem) {
+    if (elementoErro) {
+        elementoErro.textContent = mensagem;
+    }
+    if (campo) {
+        campo.classList.add("campo-invalido");
+    }
+}
+
+function limparErro(campo, elementoErro) {
+    if (elementoErro) {
+        elementoErro.textContent = "";
+    }
+    if (campo) {
+        campo.classList.remove("campo-invalido");
+    }
+}
+
+
+// =========================================================================
+// 3 – DOM E EVENTOS (SIMULADOR INTERATIVO NA PÁGINA SERVICOS.HTML)
 // =========================================================================
 
 // Selecionamos os elementos HTML por ID
 const formOrcamento = document.getElementById("form-orcamento");
-const selectItem = document.getElementById("select-item");
-const inputQuantidade = document.getElementById("input-quantidade");
-const listaCarrinho = document.getElementById("lista-carrinho");
-const elTotalBruto = document.getElementById("total-bruto");
-const elTotalDesconto = document.getElementById("total-desconto");
-const elValorPagar = document.getElementById("valor-pagar");
 
-// Função para atualizar a interface (DOM) com os itens e totais
-function mostrarCarrinho() {
-    // 1. Esvaziar a lista visível
-    listaCarrinho.innerHTML = "";
+if (formOrcamento) {
+    const selectItem = document.getElementById("select-item");
+    const inputQuantidade = document.getElementById("input-quantidade");
+    const erroItem = document.getElementById("erro-item");
+    const erroQuantidade = document.getElementById("erro-quantidade");
+    const listaCarrinho = document.getElementById("lista-carrinho");
+    const elTotalBruto = document.getElementById("total-bruto");
+    const elTotalDesconto = document.getElementById("total-desconto");
+    const elValorPagar = document.getElementById("valor-pagar");
 
-    let totalBruto = 0;
+    // Função para atualizar a interface (DOM) com os itens e totais
+    function mostrarCarrinho() {
+        // 1. Esvaziar a lista visível
+        listaCarrinho.innerHTML = "";
 
-    for (let i = 0; i < carrinho.length; i++) {
-        const item = carrinho[i];
-        const subLinha = subtotal(item.preco, item.quantidade);
-        totalBruto += subLinha;
+        let totalBruto = 0;
 
-        const li = document.createElement("li");
-        li.textContent = `${item.nome} — ${item.quantidade}x (${item.preco} CVE) = ${subLinha} CVE`;
-        listaCarrinho.append(li);
+        for (let i = 0; i < carrinho.length; i++) {
+            const item = carrinho[i];
+            const subLinha = subtotal(item.preco, item.quantidade);
+            totalBruto += subLinha;
+
+            const li = document.createElement("li");
+            li.textContent = `${item.nome} — ${item.quantidade}x (${item.preco} CVE) = ${subLinha} CVE`;
+            listaCarrinho.append(li);
+        }
+
+        // 3. Calcular desconto e valor final
+        const desconto = calcularDesconto(totalBruto);
+        const valorFinal = totalBruto - desconto;
+
+        // 4. Atualizar os três elementos de saída em CVE
+        elTotalBruto.textContent = `${totalBruto} CVE`;
+        elTotalDesconto.textContent = `${desconto} CVE`;
+        elValorPagar.textContent = `${valorFinal} CVE`;
     }
 
-    // 3. Calcular desconto e valor final
-    const desconto = calcularDesconto(totalBruto);
-    const valorFinal = totalBruto - desconto;
+    // Limpar mensagens de erro assim que o utilizador corrige os campos
+    selectItem.addEventListener("change", function() {
+        if (selectItem.value !== "") {
+            limparErro(selectItem, erroItem);
+        }
+    });
 
-    // 4. Atualizar os três elementos de saída em CVE
-    elTotalBruto.textContent = `${totalBruto} CVE`;
-    elTotalDesconto.textContent = `${desconto} CVE`;
-    elValorPagar.textContent = `${valorFinal} CVE`;
+    inputQuantidade.addEventListener("input", function() {
+        const valor = Number(inputQuantidade.value);
+        if (inputQuantidade.value.trim() !== "" && Number.isInteger(valor) && valor >= 1 && valor <= 20) {
+            limparErro(inputQuantidade, erroQuantidade);
+        }
+    });
+
+    // Ouvinte único de 'submit' no formulário (funciona com clique no botão e tecla Enter)
+    formOrcamento.addEventListener("submit", function(evento) {
+        // Impede o recarregamento da página ao submeter o formulário
+        evento.preventDefault();
+
+        limparErro(selectItem, erroItem);
+        limparErro(inputQuantidade, erroQuantidade);
+
+        const codigoEscolhido = selectItem.value;
+        const textoQuantidade = inputQuantidade.value.trim();
+        const quantidade = Number(textoQuantidade);
+        let primeiroCampoInvalido = null;
+
+        // Validar escolha do item
+        if (codigoEscolhido === "") {
+            mostrarErro(selectItem, erroItem, "Por favor, escolha um serviço da lista.");
+            primeiroCampoInvalido = selectItem;
+        }
+
+        // Validar quantidade inteira entre 1 e 20, inclusive
+        if (textoQuantidade === "" || isNaN(quantidade) || !Number.isInteger(quantidade) || quantidade < 1 || quantidade > 20) {
+            mostrarErro(inputQuantidade, erroQuantidade, "Insira uma quantidade inteira entre 1 e 20.");
+            if (!primeiroCampoInvalido) {
+                primeiroCampoInvalido = inputQuantidade;
+            }
+        }
+
+        // Focar no primeiro campo inválido e preservar o orçamento existente
+        if (primeiroCampoInvalido) {
+            primeiroCampoInvalido.focus();
+            return;
+        }
+
+        // Procurar o item correspondente no array catalogo
+        let itemEncontrado = null;
+        for (let i = 0; i < catalogo.length; i++) {
+            if (catalogo[i].codigo === codigoEscolhido) {
+                itemEncontrado = catalogo[i];
+                break;
+            }
+        }
+
+        // Adicionar nova linha ao carrinho (compras repetidas ficam em linhas distintas)
+        if (itemEncontrado) {
+            carrinho.push({
+                nome: itemEncontrado.nome,
+                preco: itemEncontrado.preco,
+                quantidade: quantidade
+            });
+
+            // Atualizar o ecrã e repor a quantidade para 1
+            mostrarCarrinho();
+            inputQuantidade.value = 1;
+        }
+    });
+
+    // Chamar a função ao abrir a página para garantir o estado inicial zerado
+    mostrarCarrinho();
 }
 
-// Ouvinte único de 'submit' no formulário (funciona com clique no botão e tecla Enter)
-formOrcamento.addEventListener("submit", function(evento) {
-    // Impede o recarregamento da página ao submeter o formulário
-    evento.preventDefault();
 
-    const codigoEscolhido = selectItem.value;
-    const quantidade = Number(inputQuantidade.value);
+// =========================================================================
+// 4 – VALIDAÇÃO DO FORMULÁRIO DE CONTACTO (PÁGINA CONTACTOS.HTML)
+// =========================================================================
 
-    // Validação simples para garantir quantidade válida
-    if (quantidade <= 0 || isNaN(quantidade)) {
-        alert("Por favor, insira uma quantidade válida (mínimo 1).");
-        return;
+const formContacto = document.getElementById("form-contacto");
+
+if (formContacto) {
+    const inputNome = document.getElementById("nome");
+    const inputEmail = document.getElementById("email");
+    const inputMensagem = document.getElementById("mensagem");
+
+    const erroNome = document.getElementById("erro-nome");
+    const erroEmail = document.getElementById("erro-email");
+    const erroMensagem = document.getElementById("erro-mensagem");
+    const feedbackContacto = document.getElementById("feedback-contacto");
+
+    function validarEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
 
-    // Procurar o item correspondente no array catalogo
-    let itemEncontrado = null;
-    for (let i = 0; i < catalogo.length; i++) {
-        if (catalogo[i].codigo === codigoEscolhido) {
-            itemEncontrado = catalogo[i];
-            break;
+    inputNome.addEventListener("input", function() {
+        if (inputNome.value.trim() !== "") {
+            limparErro(inputNome, erroNome);
         }
-    }
+    });
 
-    // Adicionar nova linha ao carrinho (compras repetidas ficam em linhas distintas)
-    if (itemEncontrado) {
-        carrinho.push({
-            nome: itemEncontrado.nome,
-            preco: itemEncontrado.preco,
-            quantidade: quantidade
-        });
+    inputEmail.addEventListener("input", function() {
+        if (validarEmail(inputEmail.value.trim())) {
+            limparErro(inputEmail, erroEmail);
+        }
+    });
 
-        // Atualizar o ecrã e repor a quantidade para 1
-        mostrarCarrinho();
-        inputQuantidade.value = 1;
-    }
-});
+    inputMensagem.addEventListener("input", function() {
+        if (inputMensagem.value.trim() !== "") {
+            limparErro(inputMensagem, erroMensagem);
+        }
+    });
 
-// Chamar a função ao abrir a página para garantir o estado inicial zerado
-mostrarCarrinho();
+    formContacto.addEventListener("submit", function(evento) {
+        evento.preventDefault();
+
+        limparErro(inputNome, erroNome);
+        limparErro(inputEmail, erroEmail);
+        limparErro(inputMensagem, erroMensagem);
+        feedbackContacto.textContent = "";
+        feedbackContacto.className = "";
+
+        let primeiroInvalido = null;
+
+        // Validar campo obrigatório: Nome
+        if (inputNome.value.trim() === "") {
+            mostrarErro(inputNome, erroNome, "Por favor, preencha o seu nome completo.");
+            primeiroInvalido = inputNome;
+        }
+
+        // Validar campo obrigatório e formato: E-mail
+        const emailTexto = inputEmail.value.trim();
+        if (emailTexto === "") {
+            mostrarErro(inputEmail, erroEmail, "Por favor, preencha o seu e-mail.");
+            if (!primeiroInvalido) primeiroInvalido = inputEmail;
+        } else if (!validarEmail(emailTexto)) {
+            mostrarErro(inputEmail, erroEmail, "Insira um e-mail válido (ex.: cliente@email.cv).");
+            if (!primeiroInvalido) primeiroInvalido = inputEmail;
+        }
+
+        // Validar campo obrigatório: Mensagem
+        if (inputMensagem.value.trim() === "") {
+            mostrarErro(inputMensagem, erroMensagem, "Por favor, escreva a sua mensagem.");
+            if (!primeiroInvalido) primeiroInvalido = inputMensagem;
+        }
+
+        if (primeiroInvalido) {
+            primeiroInvalido.focus();
+            return;
+        }
+
+        feedbackContacto.textContent = "Mensagem validada com sucesso! Obrigado pelo contacto.";
+        feedbackContacto.className = "mensagem-sucesso";
+        formContacto.reset();
+    });
+}

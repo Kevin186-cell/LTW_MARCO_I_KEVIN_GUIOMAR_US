@@ -1,62 +1,60 @@
-# BODYGYM - Ginásio e Bem-Estar
+# BODYGYM - Ginásio e Bem-Estar (Marco 2)
 
 ## 1. Identificação
 * **Aluno:** Kevin Rock Miranda dos Santos Guiomar
 * **Nome do Negócio:** BODYGYM
-* **Tema:** Saúde, Desporto e Bem-Estar (Ginásio em Cabo Verde)
+* **Tema:** Saúde, Desporto e Bem-Estar (Ginásio em Vila Cácia, Cabo Verde)
 
-## 2. Descrição do negócio
-O **BODYGYM** é um espaço moderno dedicado à prática de atividade física, musculação e promoção de hábitos de vida saudáveis. O ginásio oferece treinos personalizados, aulas de grupo (como aeróbica, funcional e zumba) e acompanhamento nutricional básico. Localizado em **Vila Cácia**, atua junto da comunidade local para melhorar a condição física, a saúde e a qualidade de vida dos moradores da zona e arredores.
+---
 
-## 3. Público-alvo
-O site destina-se a jovens e adultos (a partir dos 16 anos) residentes em Vila Cácia e zonas próximas que procuram iniciar a prática desportiva, ganhar massa muscular, perder peso ou manter uma rotina ativa e saudável.
+## 2. Melhorias Introduzidas no Marco 2
 
-## 4. Objetivos do site
-1. **Dar a conhecer os serviços e modalidades:** Apresentar os planos de treino, horários das aulas de grupo e equipamentos disponíveis no ginásio.
-2. **Facilitar a inscrição e o contacto:** Permitir que novos clientes peçam informações, agendem uma aula experimental ou entrem em contacto de forma rápida através de um formulário online.
-3. **Promover a marca localmente:** Aumentar a visibilidade do BODYGYM em Vila Cácia, destacando o ambiente acolhedor e o profissionalismo da equipa.
+### 2.1. CSS e Design Responsivo (`css/style.css`)
+* **Identidade visual consistente:** Aplicação de folha de estilos externa às quatro páginas (`index.html`, `sobre.html`, `servicos.html` e `contactos.html`), utilizando variáveis CSS (`:root`) com paleta de cores de alto contraste (`#d32f2f`, `#1a1a1a`, `#f4f4f4`, `#ffffff`).
+* **Layout moderno com Flexbox e Grid:** Cabeçalho flexível, rodapé sempre no fundo do ecrã (`min-height: 100vh`), grelha adaptável de cartões (`.grelha-cartoes`) e layout em duas colunas na página de serviços (`.layout-servicos`).
+* **Responsividade:** Media queries para tablet (`max-width: 768px`) e telemóvel (`max-width: 600px`), imagens fluidas (`max-width: 100%`) e tabelas com contentor responsivo (`.tabela-responsiva`) sem rolagem horizontal indesejada.
+* **Acessibilidade:** Foco visível por teclado (`:focus-visible`), suporte a `prefers-reduced-motion` e mensagens de erro acessíveis com `aria-live="polite"`.
 
-## 5. Requisitos funcionais
-1. **Navegação entre páginas (Menu):** O utilizador pode navegar entre todas as secções do site através de um menu fixo e consistente (Presente em: `index.html`, `sobre.html`, `servicos.html`, `contactos.html`).
-2. **Apresentação de destaques:** Exibição da mensagem de boas-vindas e dos principais diferenciais do ginásio na página inicial (Presente em: `index.html`).
-3. **Consulta de história e equipa:** Visualização da missão do ginásio e apresentação dos instrutores (Presente em: `sobre.html`).
-4. **Tabela de horários e preços:** Consulta organizada dos horários das aulas de grupo e valores das mensalidades em Escudos Cabo-Verdianos - CVE (Presente em: `servicos.html`).
-5. **Visualização da galeria/espaço:** Exibição de imagens das instalações e equipamentos com descrições alternativas (Presente em: `index.html` e `sobre.html`).
-6. **Envio de mensagem/pedido de inscrição:** Formulário funcional (estrutura HTML) para o utilizador enviar dúvidas ou marcar aula experimental (Presente em: `contactos.html`).
+### 2.2. JavaScript, DOM e Validações (`js/script.js`)
+* **Ligação externa com `defer`:** Carregamento não bloqueante do ficheiro `js/script.js` nas páginas interativas.
+* **Simulador de Orçamento dinâmico:** Adição de linhas ao orçamento sem recarregar a página através de ouvinte `submit`, mantendo compras repetidas do mesmo serviço em linhas distintas.
+* **Validação no cliente (Simulador):** Verifica a escolha do serviço e garante que a quantidade seja um número inteiro entre `1` e `20`. Recusa entradas inválidas antes de alterar o array `carrinho`, exibe mensagens junto aos campos, foca no primeiro campo inválido, limpa os erros após correção e preserva o orçamento existente.
+* **Validação no cliente (Contactos):** Validação dos campos obrigatórios (`Nome`, `E-mail` e `Mensagem`) e do formato de endereço de e-mail na página `contactos.html`.
 
-## 6. Requisitos não funcionais
-1. **Conformidade com padrões Web (W3C):** Todo o código HTML5 deve ser validado sem erros no validador oficial do W3C (`validator.w3.org`).
-2. **Usabilidade e Navegação Intuitiva:** O site deve manter a mesma estrutura de menu em todas as páginas, evitando links quebrados (erros 404).
-3. **Acessibilidade:** Todas as imagens devem conter o atributo `alt` devidamente preenchido para leitura por tecnologias assistivas, e cada página deve conter apenas uma etiqueta `<h1>`.
+---
 
-## 7. Mapa do site
-O menu principal está presente no topo de todas as páginas com a seguinte estrutura:
-* **Início** (`index.html`)
-* **Sobre Nós** (`sobre.html`)
-* **Serviços e Horários** (`servicos.html`)
-* **Contactos** (`contactos.html`)
+## 3. Localização do Simulador
+O Simulador de Orçamento encontra-se integrado na página **`servicos.html`**, na secção **`#simulador`** (*"Simulador de Orçamento BODYGYM"*), logo abaixo das tabelas de mensalidades e horários das aulas de grupo.
 
-## 8. Conteúdos previstos
-* **Página Inicial (`index.html`):**
-  * *Textos:* Slogan de boas-vindas, breve apresentação do BODYGYM e 3 motivos para treinar connosco.
-  * *Imagens:* Fotografia principal da sala de musculação e ícones/fotos das modalidades.
-* **Sobre Nós (`sobre.html`):**
-  * *Textos:* História da criação do ginásio em Vila Cácia, missão, valores e apresentação da equipa de treinadores.
-  * *Imagens:* Fotos dos instrutores e do espaço interior do ginásio.
-* **Serviços e Horários (`servicos.html`):**
-  * *Textos:* Descrição detalhada da musculação, treino funcional e aulas de grupo.
-  * *Tabelas:* Tabela estruturada com os horários semanais das aulas e tabela com os planos de mensalidade (ex: Diário, Livre-Trânsito, Estudante).
-  * *Imagens:* Fotos ilustrativas de aulas de grupo e treino de força.
-* **Contactos (`contactos.html`):**
-  * *Textos:* Morada em Vila Cácia, número de telefone/WhatsApp, e-mail e horário de funcionamento.
-  * *Formulário:* Campos para Nome, E-mail, Telefone, Assunto/Modalidade de interesse (seleção), Mensagem e botão de envio.
+---
 
-## 9. Declaração de uso de IA
-* **Ferramenta(s) usada(s):** Assistente de Inteligência Artificial (Google).
-* **Para que a usei:** Organização da estrutura do documento de planeamento (`README.md`), revisão dos requisitos funcionais/não funcionais e apoio na estruturação semântica do código HTML5.
-* **O que aceitei, alterei ou rejeitei:** Aceitei a estrutura sugerida para o plano e adaptei os textos, horários e serviços à realidade específica do ginásio BODYGYM em Vila Cácia.
-* **Consigo explicar todo o código que entreguei:** sim
-## Usei a IA para me auxiliar Flexbox, Grid , responsividade e JavaScript
-* Auxílio na estruturação da lógica JavaScript (`js/script.js`), onde criei funções de cálculo, manipulação de arrays/objetos e interação com o DOM para o simulador de orçamento da Ficha 5.
-* Aceitei as estruturas base sugeridas para o HTML, CSS e JavaScript, mas adaptei todos os textos, horários, serviços, códigos (`C`, `P`, `D`) e preços à realidade específica do ginásio **BODYGYM** em Vila Cácia.
-**Consigo explicar todo o código que entreguei:** Sim, compreendo e consigo explicar todo o código HTML, CSS e JavaScript entregue, bem como realizar alterações em aula se solicitado, caso nao esteja no trabalho
+## 4. Regras de Negócio
+1. **Catálogo de Serviços (CVE):**
+   * `C` — Treino Diário: **250 CVE**
+   * `P` — Aula Avulsa: **150 CVE**
+   * `D` — Avaliação Física: **600 CVE**
+2. **Quantidade por linha:** Apenas são aceites números inteiros entre **1** e **20**, inclusive.
+3. **Registo de linhas:** Cada submissão válida adiciona uma nova linha ao array `carrinho` e à lista no DOM; compras sucessivas do mesmo item aparecem em linhas distintas.
+4. **Cálculo de Desconto:** É aplicado automaticamente **10% de desconto** sobre o total bruto sempre que o **Total Bruto for igual ou superior a 1.000 CVE** (`totalBruto >= 1000`). Caso contrário, o desconto é `0 CVE`.
+
+---
+
+## 5. Testes Efetuados
+
+| Caso de Teste | Entrada / Ação | Resultado Esperado | Resultado Observado | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| **T1 — Item abaixo do limite de desconto** | Selecionar `C` (Treino Diário - 250 CVE), quantidade `2` e submeter | Linha adicionada (`500 CVE`); Total Bruto: `500 CVE`, Desconto: `0 CVE`, Valor a Pagar: `500 CVE` | Linha adicionada; Total Bruto: `500 CVE`, Desconto: `0 CVE`, Valor a Pagar: `500 CVE` | Passou |
+| **T2 — Patamar exato de 1.000 CVE** | Adicionar mais `2` unidades de `C` (250 CVE) ao orçamento anterior | Nova linha distinta; Total Bruto: `1000 CVE`, Desconto (10%): `100 CVE`, Valor a Pagar: `900 CVE` | Nova linha adicionada; Total Bruto: `1000 CVE`, Desconto: `100 CVE`, Valor a Pagar: `900 CVE` | Passou |
+| **T3 — Item acima de 1.000 CVE** | Selecionar `D` (Avaliação Física - 600 CVE), quantidade `2` e submeter | Total Bruto: `1200 CVE`, Desconto (10%): `120 CVE`, Valor a Pagar: `1080 CVE` | Total Bruto: `1200 CVE`, Desconto: `120 CVE`, Valor a Pagar: `1080 CVE` | Passou |
+| **T4 — Serviço não selecionado** | Deixar opção `-- Selecione um serviço --`, quantidade `1` e submeter | Bloquear envio, mostrar erro junto ao `<select>`, focar no campo e manter orçamento existente | Erro exibido junto ao `<select>`, foco aplicado e carrinho preservado | Passou |
+| **T5 — Quantidade fora do intervalo (0 ou 25)** | Selecionar `P` (Aula Avulsa), quantidade `0` ou `25` e submeter | Bloquear envio, pedir número inteiro entre 1 e 20, focar no campo e manter orçamento | Erro exibido junto ao input de quantidade, foco aplicado e carrinho preservado | Passou |
+| **T6 — Quantidade decimal ou vazia** | Selecionar `P` (Aula Avulsa), quantidade `2.5` ou campo vazio e submeter | Bloquear envio por não ser inteiro entre 1 e 20 e limpar erro após correção | Erro exibido e removido automaticamente ao corrigir para um inteiro válido | Passou |
+| **T7 — Validação do formulário de contactos** | Submeter `contactos.html` com nome vazio ou e-mail inválido (`kevin@gmail`) | Bloquear envio, mostrar mensagens de erro junto aos campos inválidos e focar no primeiro | Mensagens exibidas junto aos campos e foco no primeiro campo inválido | Passou |
+
+---
+
+## 6. Declaração de uso de IA
+- **Ferramenta(s) usada(s):** Assistente de Inteligência Artificial (Google).
+- **Para que a usei:** Apoio na estruturação do layout responsivo em CSS (Flexbox, Grid, media queries e acessibilidade de foco), auxílio na lógica JavaScript (`js/script.js`) para manipulação do DOM, validações de formulários no cliente e organização da documentação de testes no `README.md`.
+- **O que aceitei, alterei ou rejeitei:** Aceitei as estruturas base sugeridas para as media queries e funções auxiliares de validação no DOM, mas mantive a lógica desenvolvida na Ficha 5 e adaptei todos os textos, horários, serviços, códigos (`C`, `P`, `D`) e preços em CVE à realidade específica do ginásio BODYGYM em Vila Cácia.
+- **Consigo explicar todo o código que entreguei:** sim

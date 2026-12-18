@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <script src="js/script.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BODYGYM - Serviços e Horários</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
@@ -23,19 +23,18 @@
   <main>
     <h1>Serviços, Horários e Preços</h1>
     <p>Escolha o plano e as aulas que melhor se adaptam à sua rotina diária.</p>
-       <main>
+
     <figure>
       <img src="imagens/musculacao.jpg" alt="Zona de treino de força e musculação do BODYGYM" width="800" height="450">
       <figcaption>Equipamentos modernos disponíveis em todos os planos.</figcaption>
     </figure>
 
     <div class="layout-servicos">
-
-    <div class="layout-servicos">
       <nav class="menu-vertical" aria-label="Secções de Serviços">
         <ul>
           <li><a href="#mensalidades">Tabela de Mensalidades</a></li>
           <li><a href="#horarios">Horário das Aulas</a></li>
+          <li><a href="#simulador">Simulador de Orçamento</a></li>
         </ul>
       </nav>
 
@@ -55,7 +54,7 @@
                 <tr>
                   <td>Treino Diário (Avulso)</td>
                   <td>1 dia na sala de musculação</td>
-                  <td>300 CVE</td>
+                  <td>250 CVE</td>
                 </tr>
                 <tr>
                   <td>Plano Estudante</td>
@@ -105,38 +104,41 @@
                 </tr>
               </tbody>
             </table>
-            <section class="simulador-orcamento">
-    <h2>Simulador de Orçamento BODYGYM</h2>
-    <p>Escolha os serviços/sessões e a quantidade para simular o valor a pagar (10% de desconto a partir de 1.000 CVE).</p>
+          </div>
+        </section>
 
-    <form id="form-orcamento">
-        <div>
-            <label for="select-item">Serviço:</label>
-            <select id="select-item" name="item" required>
+        <section id="simulador" class="secao-borda">
+          <h2>Simulador de Orçamento BODYGYM</h2>
+          <p>Escolha os serviços/sessões e a quantidade (1 a 20) para simular o valor a pagar. Desconto automático de 10% para valores iguais ou superiores a 1.000 CVE.</p>
+
+          <form id="form-orcamento" novalidate>
+            <div>
+              <label for="select-item">Serviço:</label>
+              <select id="select-item" name="item" required>
+                <option value="">-- Selecione um serviço --</option>
                 <option value="C">C - Treino Diário (250 CVE)</option>
                 <option value="P">P - Aula Avulsa (150 CVE)</option>
                 <option value="D">D - Avaliação Física (600 CVE)</option>
-            </select>
-        </div>
+              </select>
+              <span id="erro-item" class="mensagem-erro" aria-live="polite"></span>
+            </div>
 
-        <div>
-            <label for="input-quantidade">Quantidade:</label>
-            <input type="number" id="input-quantidade" name="quantidade" min="1" value="1" required>
-        </div>
+            <div>
+              <label for="input-quantidade">Quantidade (1 a 20):</label>
+              <input type="number" id="input-quantidade" name="quantidade" min="1" max="20" value="1" required>
+              <span id="erro-quantidade" class="mensagem-erro" aria-live="polite"></span>
+            </div>
 
-        <button type="submit">Adicionar</button>
-    </form>
+            <button type="submit">Adicionar ao Orçamento</button>
+          </form>
 
-    <h3>Itens Selecionados</h3>
-    <ul id="lista-carrinho"></ul>
+          <h3>Itens Selecionados</h3>
+          <ul id="lista-carrinho"></ul>
 
-    <div class="resumo-totais">
-        <p>Total Bruto: <strong id="total-bruto">0 CVE</strong></p>
-        <p>Desconto (10%): <strong id="total-desconto">0 CVE</strong></p>
-        <p>Valor a Pagar: <strong id="valor-pagar">0 CVE</strong></p>
-    </div>
-</section>
-
+          <div class="resumo-totais">
+            <p>Total Bruto: <strong id="total-bruto">0 CVE</strong></p>
+            <p>Desconto (10%): <strong id="total-desconto">0 CVE</strong></p>
+            <p>Valor a Pagar: <strong id="valor-pagar">0 CVE</strong></p>
           </div>
         </section>
       </div>

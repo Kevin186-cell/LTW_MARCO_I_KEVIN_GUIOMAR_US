@@ -327,3 +327,38 @@ footer p {
     transform: none !important;
   }
 }
+/* =========================================================
+   ACESSIBILIDADE (FOCO DE TECLADO) E VALIDAÇÃO DE FORMULÁRIOS
+   ========================================================= */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cor-realce);
+  outline-offset: 2px;
+}
+
+.mensagem-erro {
+  display: block;
+  color: #b71c1c;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+  min-height: 1.2em;
+}
+
+.campo-invalido {
+  border: 2px solid #b71c1c !important;
+  background-color: #fff8f8;
+}
+
+.mensagem-sucesso {
+  color: #1b5e20;
+  background-color: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
